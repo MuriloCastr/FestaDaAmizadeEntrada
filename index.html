@@ -11,7 +11,6 @@
 :root{--gold:#f4c76b;--gold2:#b8862b;--ink:#0d0808;--line:#f4c76b33;--ivory:#fff3d6;--ok:#6fe3a6;--bad:#ff7088}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5a1019,transparent 55%),var(--ink);color:var(--ivory);font:16px/1.5 'DM Sans',sans-serif;overflow-x:hidden}
-#fx{position:fixed;inset:0;z-index:80;pointer-events:none}
 .wrap{max-width:1180px;margin:auto;padding:20px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .bar b{font:900 20px Cinzel;color:var(--gold);letter-spacing:.1em}
@@ -46,7 +45,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 @keyframes sweep{from{transform:rotate(var(--r))}to{transform:rotate(calc(var(--r) * -1))}}
 .view{position:relative;display:none;max-width:560px;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
 .view.on{display:block}
-@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}to{opacity:1;transform:none}}
 .view h2{font:900 clamp(30px,4.4vw,48px)/1.1 Cinzel;margin:14px 0 10px;color:var(--gold)}
 .view p{color:#e3d6bb;font-size:18px;margin:6px 0}
 .pill{display:inline-block;padding:7px 16px;border-radius:40px;font:700 12px 'DM Sans';letter-spacing:.14em}
@@ -59,38 +58,93 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
 .rings::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--gold)}
 
-/* ===== TELA CHEIA DE LIBERAÇÃO (10 s) ===== */
-#gate{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4a0d16,#0d0808 74%);text-align:center}
-#gate.on{display:grid;place-items:center;animation:expand .9s cubic-bezier(.7,0,.2,1) both}
+/* ===== TELA CHEIA DE LIBERAÇÃO (10 s) =====
+   Fundo novo: noite azul-marinho com estrelas, holofotes de estreia,
+   leque dourado art déco e moldura dourada. */
+#gate{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;text-align:center;--k:1;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 112%,#f4c76b4d,transparent 70%),
+    radial-gradient(ellipse 75% 45% at 50% -5%,#2a3a8a55,transparent 70%),
+    linear-gradient(180deg,#02030b 0%,#070b24 55%,#130a24 100%)}
+#gate.err{background:
+    radial-gradient(ellipse 90% 55% at 50% 112%,#ff708833,transparent 70%),
+    linear-gradient(180deg,#09030a 0%,#16060f 60%,#200812 100%)}
+#gate.on{display:block;animation:expand .8s cubic-bezier(.7,0,.2,1) both}
 @keyframes expand{from{clip-path:circle(0% at var(--cx) var(--cy))}to{clip-path:circle(150% at var(--cx) var(--cy))}}
 #gate.out{animation:gout .6s ease-in forwards}
-@keyframes gout{to{opacity:0;transform:scale(1.05)}}
-.rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 46%,#f4c76b18 0 5deg,transparent 5deg 13deg);-webkit-mask:radial-gradient(circle at 50% 46%,#000,transparent 60%);mask:radial-gradient(circle at 50% 46%,#000,transparent 60%);animation:spin 40s linear infinite}
-.gb{position:absolute;top:-20%;width:36%;height:150%;background:linear-gradient(180deg,#f4c76b2e,transparent 75%);transform-origin:top center;filter:blur(10px);animation:sweep 5s ease-in-out infinite alternate}
-.gb.a{left:6%;--r:-20deg}.gb.b{right:6%;--r:20deg;animation-delay:-2.5s}
-.g-in{position:relative;width:100%;max-width:1100px;max-height:100vh;padding:2vh 24px;display:flex;flex-direction:column;align-items:center}
-.t{opacity:0;animation:up .8s var(--d) both cubic-bezier(.2,.9,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(3vh) scale(.95)}}
+@keyframes gout{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.05)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* camadas do fundo */
+.sky{position:absolute;inset:0;pointer-events:none}
+.st{position:absolute;left:0;top:0;border-radius:50%;background:transparent;animation:tw var(--tw) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.fan{position:absolute;left:50%;top:100%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,#f4c76b1f 0 3deg,transparent 3deg 9deg);
+  -webkit-mask:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,0) 55%);mask:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,0) 55%);
+  animation:fadein 1.6s .2s ease-out both,spin 140s linear infinite}
+.sl{position:absolute;bottom:-4vh;width:22vw;height:120vh;transform-origin:50% 100%;filter:blur(7px);pointer-events:none;animation:fadein 1.2s .4s both,slsweep 6s ease-in-out infinite alternate}
+.sl i{position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,226,154,.3),rgba(255,226,154,0) 80%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0)}
+.sl.a{left:4vw;--r:-24deg;--r2:14deg}
+.sl.b{right:4vw;--r:24deg;--r2:-14deg;animation-delay:.4s,-3s}
+@keyframes slsweep{from{transform:rotate(var(--r))}to{transform:rotate(var(--r2))}}
+.frame{position:absolute;inset:2.4vh 2.4vw;border:1px solid #f4c76b55;pointer-events:none;animation:fadein .9s .3s both}
+.frame::before{content:"";position:absolute;inset:.9vh;border:1px solid #f4c76b22}
+.frame i{position:absolute;width:5vh;height:5vh;border:0 solid var(--gold)}
+.frame .c1{top:-1px;left:-1px;border-top-width:3px;border-left-width:3px}
+.frame .c2{top:-1px;right:-1px;border-top-width:3px;border-right-width:3px}
+.frame .c3{bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px}
+.frame .c4{bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+
+/* conteúdo: tudo usa atraso absoluto = --d * --k (k = GATE_SECONDS / 10) */
+.g-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5.2vh 5vw 4.6vh}
+.gtop,.gfoot{flex-shrink:0}
+.stg{position:relative;flex:1;min-height:0;width:100%;max-width:1100px}
+.sc{position:absolute;inset:0;padding:0 2vw;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:scene both;animation-duration:calc(var(--len) * var(--k) * 1s);animation-delay:calc(var(--at) * var(--k) * 1s)}
+@keyframes scene{0%{opacity:0;transform:translateY(2.5vh) scale(.97)}14%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-2.5vh) scale(1.03)}}
+@keyframes sceneKeep{from{opacity:0;transform:translateY(2.5vh) scale(.97)}to{opacity:1;transform:none}}
+.sc.keep{animation-name:sceneKeep;animation-duration:calc(.5s * var(--k))}
+.t{animation:up .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--d) * var(--k) * 1s)}
+@keyframes up{from{opacity:0;transform:translateY(3vh) scale(.95)}to{opacity:1;transform:none}}
 .gpill{display:inline-flex;align-items:center;gap:.8em;padding:1vh 2.2vh 1vh 1vh;border-radius:40px;background:#1f5a44;color:#b8f5d8;font:700 min(2.5vw,2.3vh) 'DM Sans';letter-spacing:.2em}
 .gpill i{font-style:normal;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:#6fe3a6;color:#0d3b2a;letter-spacing:0;font-size:1.1em}
 .err .gpill{background:#6b2335;color:#ffc3ce}.err .gpill i{background:#ff7088;color:#3a0a14}
-.gwel{margin-top:2.6vh;font:500 min(3.6vw,3.8vh)/1.2 'DM Sans';color:#e8dcc2}
-.gname{margin:.8vh 0 0;font:900 min(11vw,15vh)/1.05 Cinzel;color:var(--gold);text-shadow:0 0 5vh #f4c76b66,0 .5vh 0 #7a4d0f}
+.gfoot{font:700 min(2vw,2.2vh) Cinzel;letter-spacing:.3em;color:#f4c76bcc;text-transform:uppercase}
+
+/* cena 1: boas-vindas à festa */
+.gwel{font:500 min(3.2vw,3.6vh)/1.2 'DM Sans';color:#e8dcc2;letter-spacing:.3em;text-transform:uppercase}
+.gtitle{margin-top:1.6vh;font:900 min(6.4vw,9vh)/1.08 Cinzel;filter:drop-shadow(0 0 2.2vh #f4c76b55)}
+.shine{display:inline-block;background:linear-gradient(100deg,#b8862b 0%,#fff3c4 30%,#f4c76b 50%,#fff3c4 70%,#b8862b 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 3.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.gdiv{display:flex;align-items:center;gap:1.6vh;margin-top:2.2vh;width:min(60vw,640px);color:var(--gold);font-size:min(3vw,3.4vh)}
+.gdiv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.gdiv i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.gsub{margin-top:1.8vh;font:700 min(3.6vw,5vh) Cinzel;letter-spacing:.34em;text-indent:.34em;color:var(--ivory);text-shadow:0 0 3vh #fff3d655}
+
+/* cena 2: o convidado */
+.gkick{font:500 min(3.2vw,3.6vh)/1.2 'DM Sans';color:#e8dcc2;letter-spacing:.3em;text-transform:uppercase}
+.gname{margin:1vh 0 0;font-family:Cinzel;font-weight:900;font-size:calc(min(12vw,17vh) * var(--fit,1));line-height:1.05;color:var(--gold);text-shadow:0 0 5vh #f4c76b66,0 .5vh 0 #7a4d0f}
 .gname .w,.gchar .w{display:inline-block;white-space:nowrap;margin:0 .1em}
-.gname .l,.gchar .l{display:inline-block;opacity:0;animation:letter .6s var(--d) both cubic-bezier(.2,1.4,.4,1)}
-@keyframes letter{from{opacity:0;transform:translateY(5vh) scale(.5);filter:blur(8px)}}
-.gfull{margin-top:.6vh;font:500 min(2.4vw,2.6vh) 'DM Sans';color:#bfae8d}
-.gpode{margin-top:2.6vh;font:700 min(3.4vw,3.6vh) Cinzel;color:var(--ivory);letter-spacing:.14em}
-.gchar{margin:.6vh 0 0;font:900 min(7.2vw,10vh)/1.05 Cinzel;color:var(--ivory);text-shadow:0 0 4vh #fff3d655}
-.guni{margin-top:1vh;font:500 min(3vw,3.3vh) 'DM Sans';color:var(--gold)}
+.gname .l,.gchar .l{display:inline-block;animation:letter .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d) * var(--k) * 1s)}
+@keyframes letter{from{opacity:0;transform:translateY(5vh) scale(.5);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.uline{width:min(50vw,520px);height:2px;margin-top:1.6vh;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center;animation:uline .9s ease-out both;animation-delay:calc(var(--d) * var(--k) * 1s)}
+@keyframes uline{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.gfull{margin-top:1.4vh;font:500 min(2.6vw,3vh) 'DM Sans';color:#cdbf9f}
+
+/* cena 3: o personagem */
+.gpode{font:700 min(3.2vw,3.6vh) Cinzel;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+.gchar{margin:.8vh 0 0;font-family:Cinzel;font-weight:900;font-size:calc(min(7.6vw,11vh) * var(--fit,1));line-height:1.05;color:var(--ivory);text-shadow:0 0 4vh #fff3d655}
+.guni{margin-top:1.2vh;font:500 min(3vw,3.4vh) 'DM Sans';color:var(--gold)}
 .gai{margin-top:2.4vh;max-width:920px;padding:1.8vh 3vh;border:1px solid #f4c76b55;border-radius:2vh;background:#ffffff0c;font:500 min(2.9vw,3.2vh)/1.35 'DM Sans';color:var(--ivory)}
 .gai .rest{color:transparent}
 .gai::before{content:"✦ ";color:var(--gold)}
 .gfact{margin-top:1.8vh;max-width:880px;font:400 min(2.4vw,2.7vh)/1.4 'DM Sans';color:#d8ccb4}
 .gfact b{color:var(--gold);font-family:Cinzel}
 .gend{margin-top:2.2vh;font:700 min(2.8vw,3.1vh) Cinzel;color:var(--gold);letter-spacing:.06em}
-.err .gname{color:#ffb3c0;text-shadow:none;font-size:min(8vw,11vh)}
-.gprog{position:absolute;left:0;bottom:0;height:7px;width:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left;animation:bar var(--dur) linear both;box-shadow:0 0 18px #f4c76b}
+.gerr{font:900 min(7vw,10vh)/1.1 Cinzel;color:#ffb3c0}
+.gprog{position:absolute;left:0;bottom:0;height:5px;width:100%;z-index:2;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left;animation:bar var(--dur) linear both;box-shadow:0 0 18px #f4c76b}
 @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* modal prendas */
 .modal{position:fixed;inset:0;z-index:75;background:#000c;display:none;place-items:center;padding:16px}
@@ -100,16 +154,15 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 .m input{width:100%;padding:14px;margin-top:10px;border-radius:10px;border:1px solid #ffffff26;background:#0d0808;color:#fff;font:16px 'DM Sans'}
 .slot{margin:18px 0 4px;min-height:150px;border-radius:14px;border:2px solid var(--gold2);background:#0d0808;display:grid;place-items:center;padding:18px;font:700 22px/1.3 'DM Sans';color:#fff;box-shadow:inset 0 0 40px #f4c76b14}
 .slot.flip{animation:flip .09s}
-@keyframes flip{from{opacity:.2;transform:translateY(-14px);filter:blur(3px)}}
+@keyframes flip{from{opacity:.2;transform:translateY(-14px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 .slot.won{color:var(--gold);animation:won 1s;border-color:var(--gold);box-shadow:0 0 50px #f4c76b55,inset 0 0 40px #f4c76b22}
 @keyframes won{0%{transform:scale(.9)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stage{min-height:380px}}
-@media(prefers-reduced-motion:reduce){.rays,.gb,.beam{animation:none}}
+@media(prefers-reduced-motion:reduce){.fan,.sl,.st,.shine,.beam{animation:none}}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
 <div class="wrap">
   <div class="bar"><b>THE GOLDEN NIGHT · CREDENCIAMENTO</b>
     <div class="tools"><div class="stats"><div><strong id="sIn">0</strong>dentro</div><div><strong id="sTot">0</strong>inscritos</div><div><strong id="sWalk">0</strong>por prenda</div></div>
@@ -166,6 +219,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbzXHgGbnxN2VF_d2S0-QpM7uZ
 // Mesma chave definida em ADMIN_KEY no Apps Script.
 const ADMIN_KEY='iape2026';
 // Duração da animação de entrada liberada (em segundos).
+// Todas as cenas, atrasos e sons se ajustam sozinhos a este valor (base de 10 s).
 const GATE_SECONDS=10;
 // ========================
 const PRENDAS=[
@@ -227,11 +281,7 @@ async function api(p){
   const v=Object.entries(db).filter(([k])=>k[0]!=='_').map(([,x])=>x);return{ok:true,total:v.length,inside:v.filter(x=>x.used).length,walkins:db.__w||0};
 }
 
-// ===== confete e sons =====
-const cv=$('#fx'),cx=cv.getContext('2d');let W,H,conf=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
-function burst(x=W/2,y=H/2.6,n=160){const col=['#f4c76b','#ffe29a','#fff3d6','#c1202f','#b8862b'];for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*12+4;conf.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-8,w:Math.random()*9+4,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%5],l:1})}}
-(function loop(){cx.clearRect(0,0,W,H);conf=conf.filter(p=>p.y<H+30&&p.l>0);conf.forEach(p=>{p.vy+=.3;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.0045;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});requestAnimationFrame(loop)})();
+// ===== sons =====
 let ac,sound=true;
 function tone(seq,type='sine'){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();seq.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)})}catch(e){}}
 const sOk=()=>tone([[523,0,.3],[659,.14,.3],[784,.28,.3],[1047,.42,.9],[1319,.6,1]]),sBad=()=>tone([[180,0,.3],[140,.18,.5]],'sawtooth'),sWin=()=>tone([[392,0,.15],[523,.12,.15],[659,.24,.5]]);
@@ -245,47 +295,73 @@ function view(id){$$('.view').forEach(v=>v.classList.remove('on'));const el=$('#
 
 // ===== TELA CHEIA (expande e dura GATE_SECONDS) =====
 const greet=[(c,u)=>`Com vocês: ${c}${u?`, direto de ${u}`:''}! O tapete vermelho é todo seu.`,(c,u)=>`${c} acaba de chegar e a plateia vai à loucura!`,(c,u)=>`Luzes, câmera e ${c}! Agora a noite está completa.`];
-function letters(txt,start,span){const words=txt.split(' ');const step=Math.min(.07,span/Math.max(txt.length,1));let i=0;return words.map(w=>`<span class="w">${[...w].map(ch=>`<span class="l" style="--d:${(start+(i++)*step).toFixed(2)}s">${esc(ch)}</span>`).join('')}</span>`).join(' ')}
+// letras que entram uma a uma (atrasos em segundos na escala de 10 s)
+function letters(txt,start,span){const words=txt.split(' ');const step=Math.min(.07,span/Math.max(txt.length,1));let i=0;return words.map(w=>`<span class="w">${[...w].map(ch=>`<span class="l" style="--d:${(start+(i++)*step).toFixed(2)}">${esc(ch)}</span>`).join('')}</span>`).join(' ')}
+// reduz a fonte quando a palavra mais longa é grande demais para caber na tela
+function fit(txt,max){const m=Math.max(1,...String(txt).split(' ').map(w=>[...w].length));return Math.min(1,max/m).toFixed(2)}
+// camada de estrelas: posições aleatórias em vw/vh via box-shadow
+function starLayer(n,size,color,tw,delay){const s=[];for(let i=0;i<n;i++)s.push(`${(Math.random()*100).toFixed(1)}vw ${(Math.random()*100).toFixed(1)}vh 0 0 ${color}`);return `<i class="st" style="width:${size}px;height:${size}px;--tw:${tw}s;animation-delay:${delay}s;box-shadow:${s.join(',')}"></i>`}
+function backdrop(){return `<div class="fan"></div><div class="sky">${starLayer(70,1,'#fff3d6',3.2,0)}${starLayer(40,2,'#ffe29a',4.6,-1.5)}${starLayer(22,2,'#ffffff',5.8,-3)}${starLayer(8,3,'#ffe29a',7,-2)}</div><div class="sl a"><i></i></div><div class="sl b"><i></i></div><div class="frame"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div class="vig"></div>`}
 function gate(kind,d){
   return new Promise(res=>{
-    const g=$('#gate'),r=$('#stage').getBoundingClientRect(),secs=kind==='ok'?GATE_SECONDS:4,T=[];
-    g.style.setProperty('--cx',(r.left+r.width/2)+'px');g.style.setProperty('--cy',(r.top+r.height/2)+'px');g.style.setProperty('--dur',secs+'s');
-    // os tempos abaixo foram pensados para 10 s; se mudar GATE_SECONDS, ajuste também os atrasos
+    const g=$('#gate'),r=$('#stage').getBoundingClientRect(),ok=kind==='ok',secs=ok?GATE_SECONDS:4,k=ok?secs/10:1,at=s=>s*1000*k,T=[];
+    g.style.setProperty('--cx',(r.left+r.width/2)+'px');g.style.setProperty('--cy',(r.top+r.height/2)+'px');g.style.setProperty('--dur',secs+'s');g.style.setProperty('--k',k);
     let h='';
-    if(kind==='ok'){
+    if(ok){
       const first=(d.name||'').split(' ')[0],ch=d.character||'Convidado especial',uni=d.universe||'';
       const msg=d.boasvindas||greet[Math.floor(Math.random()*greet.length)](ch,uni);
       const full=(d.name!==first||d.vinculo)?`${esc(d.name)}${d.vinculo?' · '+esc(d.vinculo):''}`:'';
+      // Linha do tempo (base 10 s):
+      //  0,5–2,9  cena 1  Bem-vindo(a) à FESTA DA AMIZADE · THE GOLDEN NIGHT
+      //  2,9–4,9  cena 2  Que bom ter você aqui, NOME (+ nome completo e vínculo)
+      //  4,9–10   cena 3  Pode entrar, PERSONAGEM · direto de UNIVERSO · fala da IA · Você sabia?
       h=`<div class="g-in">
-        <div class="t" style="--d:1s"><span class="gpill"><i>✓</i>ENTRADA LIBERADA</span></div>
-        <div class="gwel t" style="--d:1.4s">Bem-vindo(a) à Festa da Amizade,</div>
-        <div class="gname">${letters(first,1.8,1.1)}</div>
-        ${full?`<div class="gfull t" style="--d:3s">${full}</div>`:''}
-        <div class="gpode t" style="--d:3.4s">Pode entrar,</div>
-        <div class="gchar">${letters(ch,3.7,1)}</div>
-        ${uni?`<div class="guni t" style="--d:4.8s">direto de ${esc(uni)}</div>`:''}
-        <div class="gai t" style="--d:5.1s"><span id="ty1"></span><span id="ty2" class="rest">${esc(msg)}</span></div>
-        ${d.curiosidade?`<div class="gfact t" style="--d:6.8s"><b>Você sabia?</b> ${esc(d.curiosidade)}</div>`:''}
-        <div class="gend t" style="--d:8.2s">O tapete vermelho é todo seu. Aproveite a noite!</div></div>`;
-      [1000,3000,4800,7000,8800].forEach((ms,i)=>T.push(setTimeout(()=>burst(W*(i%2?.25:.75),H*.35,i?90:170),ms)));
-      T.push(setTimeout(sOk,1000));
-      T.push(setTimeout(()=>tone([[784,0,.2],[1047,.15,.6]]),3500));
-      T.push(setTimeout(sWin,8200));
+        <div class="gtop t" style="--d:.5"><span class="gpill"><i>✓</i>ENTRADA LIBERADA</span></div>
+        <div class="stg">
+          <div class="sc" style="--at:.5;--len:2.4">
+            <div class="gwel t" style="--d:.8">Bem-vindo(a) à</div>
+            <div class="gtitle t" style="--d:1.05"><span class="shine">FESTA DA AMIZADE</span></div>
+            <div class="gdiv t" style="--d:1.55"><i></i><span>✦</span><i></i></div>
+            <div class="gsub t" style="--d:1.75">THE GOLDEN NIGHT</div>
+          </div>
+          <div class="sc" style="--at:2.9;--len:2">
+            <div class="gkick t" style="--d:3.1">Que bom ter você aqui,</div>
+            <div class="gname" style="--fit:${fit(first,9)}">${letters(first,3.3,.8)}</div>
+            <div class="uline" style="--d:3.9"></div>
+            ${full?`<div class="gfull t" style="--d:4.05">${full}</div>`:''}
+          </div>
+          <div class="sc keep" style="--at:4.9">
+            <div class="gpode t" style="--d:5.05">Pode entrar,</div>
+            <div class="gchar" style="--fit:${fit(ch,14)}">${letters(ch,5.25,.8)}</div>
+            ${uni?`<div class="guni t" style="--d:6.1">direto de ${esc(uni)}</div>`:''}
+            <div class="gai t" style="--d:6.4"><span id="ty1"></span><span id="ty2" class="rest">${esc(msg)}</span></div>
+            ${d.curiosidade?`<div class="gfact t" style="--d:7.5"><b>Você sabia?</b> ${esc(d.curiosidade)}</div>`:''}
+            <div class="gend t" style="--d:8.5">O tapete vermelho é todo seu. Aproveite a noite!</div>
+          </div>
+        </div>
+        <div class="gfoot t" style="--d:2.9">✦ Festa da Amizade · The Golden Night ✦</div></div>`;
+      T.push(setTimeout(sOk,at(.5)));
+      T.push(setTimeout(()=>tone([[784,0,.2],[1047,.15,.6]]),at(3.2)));
+      T.push(setTimeout(sWin,at(5.2)));
       T.push(setTimeout(()=>{let i=0;const a=$('#ty1'),b=$('#ty2');if(!a||!b)return;
-        const iv=setInterval(()=>{i++;a.textContent=msg.slice(0,i);b.textContent=msg.slice(i);if(i>=msg.length)clearInterval(iv)},Math.max(12,Math.min(40,1700/Math.max(msg.length,1))));T.push(iv)},5300));
+        const iv=setInterval(()=>{i++;a.textContent=msg.slice(0,i);b.textContent=msg.slice(i);if(i>=msg.length)clearInterval(iv)},Math.max(12,Math.min(40,1700*k/Math.max(msg.length,1))));T.push(iv)},at(6.7)));
     }else{
-      h=`<div class="g-in"><div class="t" style="--d:1s"><span class="gpill"><i>×</i>ACESSO NÃO LIBERADO</span></div>
-      <div class="gname t" style="--d:1.4s">${esc(d.title||'Este passe não entrou')}</div>
-      <div class="gai t" style="--d:1.9s">${esc(d.message)}</div>
-      <div class="gfact t" style="--d:2.4s">Use o sorteio de prendas para liberar a entrada.</div></div>`;
-      T.push(setTimeout(sBad,1000));
+      h=`<div class="g-in">
+        <div class="gtop t" style="--d:.4"><span class="gpill"><i>×</i>ACESSO NÃO LIBERADO</span></div>
+        <div class="stg"><div class="sc keep" style="--at:.4">
+          <div class="gerr t" style="--d:.7">${esc(d.title||'Este passe não entrou')}</div>
+          <div class="gai t" style="--d:1.1">${esc(d.message)}</div>
+          <div class="gfact t" style="--d:1.6">Use o sorteio de prendas para liberar a entrada.</div>
+        </div></div>
+        <div class="gfoot t" style="--d:1.2">✦ Festa da Amizade · The Golden Night ✦</div></div>`;
+      T.push(setTimeout(sBad,700));
     }
-    g.innerHTML=`<div class="rays"></div><div class="gb a"></div><div class="gb b"></div>${h}<div class="gprog"></div>`;
-    g.className='';void g.offsetWidth;g.className='on '+(kind==='ok'?'':'err');
+    g.innerHTML=`${backdrop()}${h}<div class="gprog"></div>`;
+    g.className='';void g.offsetWidth;g.className='on '+(ok?'':'err');
     let done=false;
     function finish(){if(done)return;done=true;T.forEach(id=>{clearTimeout(id);clearInterval(id)});g.className='';g.innerHTML='';g.ondblclick=null;view('v-idle');res()}
-    g.ondblclick=()=>{g.classList.add('out');setTimeout(finish,350)}; // toque duplo pula a animação
-    T.push(setTimeout(()=>g.classList.add('out'),secs*1000-600));
+    g.ondblclick=()=>{g.classList.add('out');view('v-idle');setTimeout(finish,350)}; // toque duplo pula a animação
+    T.push(setTimeout(()=>{g.classList.add('out');view('v-idle')},secs*1000-600));
     T.push(setTimeout(finish,secs*1000));
   });
 }
@@ -331,7 +407,7 @@ $('#spin').onclick=()=>{
   const fin=PRENDAS[Math.floor(Math.random()*PRENDAS.length)];let n=0,d=45;const T=26;
   (function tick(){const last=n===T;prenda=last?fin:PRENDAS[Math.floor(Math.random()*PRENDAS.length)];
     sl.textContent=prenda;sl.classList.remove('flip');void sl.offsetWidth;sl.classList.add('flip');
-    if(last){sl.classList.add('won');sWin();burst(W/2,H/2,90);spinning=false;$('#spin').disabled=false;$('#spin').textContent='Sortear outra';$('#after').hidden=false;return}
+    if(last){sl.classList.add('won');sWin();spinning=false;$('#spin').disabled=false;$('#spin').textContent='Sortear outra';$('#after').hidden=false;return}
     n++;d+=n*4;setTimeout(tick,d)})();
 };
 $('#liberar').onclick=async()=>{
