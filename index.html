@@ -59,8 +59,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
 .rings::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--gold)}
 
-/* ===== TELA CHEIA DE LIBERAÇÃO (7 s) ===== */
-#gate{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;background:radial-gradient(circle at 50% 38%,#4a0d16,#0d0808 72%);text-align:center}
+/* ===== TELA CHEIA DE LIBERAÇÃO (10 s) ===== */
+#gate{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4a0d16,#0d0808 74%);text-align:center}
 #gate.on{display:grid;place-items:center;animation:expand .9s cubic-bezier(.7,0,.2,1) both}
 @keyframes expand{from{clip-path:circle(0% at var(--cx) var(--cy))}to{clip-path:circle(150% at var(--cx) var(--cy))}}
 #gate.out{animation:gout .6s ease-in forwards}
@@ -68,34 +68,28 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 46%,#f4c76b18 0 5deg,transparent 5deg 13deg);-webkit-mask:radial-gradient(circle at 50% 46%,#000,transparent 60%);mask:radial-gradient(circle at 50% 46%,#000,transparent 60%);animation:spin 40s linear infinite}
 .gb{position:absolute;top:-20%;width:36%;height:150%;background:linear-gradient(180deg,#f4c76b2e,transparent 75%);transform-origin:top center;filter:blur(10px);animation:sweep 5s ease-in-out infinite alternate}
 .gb.a{left:6%;--r:-20deg}.gb.b{right:6%;--r:20deg;animation-delay:-2.5s}
-.g-in{position:relative;max-width:980px;padding:28px 24px;width:100%}
+.g-in{position:relative;width:100%;max-width:1100px;max-height:100vh;padding:2vh 24px;display:flex;flex-direction:column;align-items:center}
 .t{opacity:0;animation:up .8s var(--d) both cubic-bezier(.2,.9,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(30px) scale(.94)}}
-.gcheck{width:min(210px,26vh);height:auto;filter:drop-shadow(0 0 34px #6fe3a699);animation:glowp 1.6s 2.4s ease-in-out infinite alternate}
-@keyframes glowp{to{filter:drop-shadow(0 0 60px #6fe3a6cc)}}
-.gcheck circle,.gcheck path{fill:none;stroke:var(--ok);stroke-linecap:round;stroke-linejoin:round}
-.gcheck circle{stroke-width:4;stroke-dasharray:330;stroke-dashoffset:330;animation:dr .9s .9s forwards}
-.gcheck path{stroke-width:7;stroke-dasharray:90;stroke-dashoffset:90;animation:dr .6s 1.7s forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.err .gcheck{filter:drop-shadow(0 0 34px #ff7088aa)}
-.err .gcheck circle,.err .gcheck path{stroke:var(--bad)}
-.err .gcheck{animation:shk .5s 1.3s}
-@keyframes shk{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
-.gpill{display:inline-block;margin-top:6px;padding:9px 22px;border-radius:40px;background:#1f5a44;color:#b8f5d8;font:700 14px 'DM Sans';letter-spacing:.2em}
-.err .gpill{background:#6b2335;color:#ffc3ce}
-.gh{font:900 clamp(40px,8.5vw,104px)/1.05 Cinzel;margin:14px 0 6px;background:linear-gradient(180deg,#fff3c4,#f4c76b 50%,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.err .gh{background:none;color:#ffb3c0;font-size:clamp(34px,6vw,70px)}
-.gh .w{display:inline-block;white-space:nowrap;margin:0 .12em}
-.gh .l{display:inline-block;opacity:0;animation:letter .6s var(--d) both cubic-bezier(.2,1.4,.4,1)}
-@keyframes letter{from{opacity:0;transform:translateY(40px) scale(.5);filter:blur(8px)}}
-.gchar{margin:8px auto 0;max-width:760px}
-.gchar small{color:#bfae8d;font-size:clamp(14px,2vw,18px)}
-.gchar b{display:block;font:700 clamp(26px,4.4vw,52px)/1.1 Cinzel;color:var(--ivory);margin:4px 0}
-.gchar span{color:var(--gold);font-size:clamp(14px,2vw,20px)}
-.gai{margin:22px auto 0;max-width:780px;padding:16px 24px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;font-size:clamp(17px,2.4vw,26px);line-height:1.35;color:#fff3d6}
+@keyframes up{from{opacity:0;transform:translateY(3vh) scale(.95)}}
+.gpill{display:inline-flex;align-items:center;gap:.8em;padding:1vh 2.2vh 1vh 1vh;border-radius:40px;background:#1f5a44;color:#b8f5d8;font:700 min(2.5vw,2.3vh) 'DM Sans';letter-spacing:.2em}
+.gpill i{font-style:normal;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:#6fe3a6;color:#0d3b2a;letter-spacing:0;font-size:1.1em}
+.err .gpill{background:#6b2335;color:#ffc3ce}.err .gpill i{background:#ff7088;color:#3a0a14}
+.gwel{margin-top:2.6vh;font:500 min(3.6vw,3.8vh)/1.2 'DM Sans';color:#e8dcc2}
+.gname{margin:.8vh 0 0;font:900 min(11vw,15vh)/1.05 Cinzel;color:var(--gold);text-shadow:0 0 5vh #f4c76b66,0 .5vh 0 #7a4d0f}
+.gname .w,.gchar .w{display:inline-block;white-space:nowrap;margin:0 .1em}
+.gname .l,.gchar .l{display:inline-block;opacity:0;animation:letter .6s var(--d) both cubic-bezier(.2,1.4,.4,1)}
+@keyframes letter{from{opacity:0;transform:translateY(5vh) scale(.5);filter:blur(8px)}}
+.gfull{margin-top:.6vh;font:500 min(2.4vw,2.6vh) 'DM Sans';color:#bfae8d}
+.gpode{margin-top:2.6vh;font:700 min(3.4vw,3.6vh) Cinzel;color:var(--ivory);letter-spacing:.14em}
+.gchar{margin:.6vh 0 0;font:900 min(7.2vw,10vh)/1.05 Cinzel;color:var(--ivory);text-shadow:0 0 4vh #fff3d655}
+.guni{margin-top:1vh;font:500 min(3vw,3.3vh) 'DM Sans';color:var(--gold)}
+.gai{margin-top:2.4vh;max-width:920px;padding:1.8vh 3vh;border:1px solid #f4c76b55;border-radius:2vh;background:#ffffff0c;font:500 min(2.9vw,3.2vh)/1.35 'DM Sans';color:var(--ivory)}
+.gai .rest{color:transparent}
 .gai::before{content:"✦ ";color:var(--gold)}
-.gfact{margin:14px auto 0;max-width:760px;color:#d8ccb4;font-size:clamp(14px,1.8vw,20px)}
+.gfact{margin-top:1.8vh;max-width:880px;font:400 min(2.4vw,2.7vh)/1.4 'DM Sans';color:#d8ccb4}
 .gfact b{color:var(--gold);font-family:Cinzel}
+.gend{margin-top:2.2vh;font:700 min(2.8vw,3.1vh) Cinzel;color:var(--gold);letter-spacing:.06em}
+.err .gname{color:#ffb3c0;text-shadow:none;font-size:min(8vw,11vh)}
 .gprog{position:absolute;left:0;bottom:0;height:7px;width:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left;animation:bar var(--dur) linear both;box-shadow:0 0 18px #f4c76b}
 @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* modal prendas */
@@ -172,7 +166,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbzXHgGbnxN2VF_d2S0-QpM7uZ
 // Mesma chave definida em ADMIN_KEY no Apps Script.
 const ADMIN_KEY='iape2026';
 // Duração da animação de entrada liberada (em segundos).
-const GATE_SECONDS=7;
+const GATE_SECONDS=10;
 // ========================
 const PRENDAS=[
  'Faça sua pose de vencedor(a) do Oscar na entrada.',
@@ -250,37 +244,49 @@ keepAwake();document.addEventListener('visibilitychange',()=>{if(!document.hidde
 function view(id){$$('.view').forEach(v=>v.classList.remove('on'));const el=$('#'+id);el.classList.add('on');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 
 // ===== TELA CHEIA (expande e dura GATE_SECONDS) =====
-const greet=[(c,u)=>`O tapete vermelho se abre para ${c}${u?`, direto de ${u}`:''}!`,(c,u)=>`${c} chegou e a plateia vai à loucura!`,(c,u)=>`Luzes, câmera e ${c}! Agora a noite está completa.`];
-function letters(txt,start,total){const words=txt.split(' ');const step=Math.min(.06,1/Math.max(txt.length,1));let i=0;return words.map(w=>`<span class="w">${[...w].map(ch=>`<span class="l" style="--d:${(start+(i++)*step).toFixed(2)}s">${esc(ch)}</span>`).join('')}</span>`).join(' ')}
+const greet=[(c,u)=>`Com vocês: ${c}${u?`, direto de ${u}`:''}! O tapete vermelho é todo seu.`,(c,u)=>`${c} acaba de chegar e a plateia vai à loucura!`,(c,u)=>`Luzes, câmera e ${c}! Agora a noite está completa.`];
+function letters(txt,start,span){const words=txt.split(' ');const step=Math.min(.07,span/Math.max(txt.length,1));let i=0;return words.map(w=>`<span class="w">${[...w].map(ch=>`<span class="l" style="--d:${(start+(i++)*step).toFixed(2)}s">${esc(ch)}</span>`).join('')}</span>`).join(' ')}
 function gate(kind,d){
   return new Promise(res=>{
     const g=$('#gate'),r=$('#stage').getBoundingClientRect(),secs=kind==='ok'?GATE_SECONDS:4,T=[];
     g.style.setProperty('--cx',(r.left+r.width/2)+'px');g.style.setProperty('--cy',(r.top+r.height/2)+'px');g.style.setProperty('--dur',secs+'s');
+    // os tempos abaixo foram pensados para 10 s; se mudar GATE_SECONDS, ajuste também os atrasos
     let h='';
     if(kind==='ok'){
-      const first=(d.name||'').split(' ')[0],ch=d.character||'um personagem misterioso';
-      const msg=d.boasvindas||greet[Math.floor(Math.random()*greet.length)](ch,d.universe);
-      h=`<div class="g-in"><svg class="gcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M36 62l16 16 32-34"/></svg>
-      <div class="t" style="--d:2.1s"><span class="gpill">ENTRADA LIBERADA</span></div>
-      <div class="gh">${letters('Bem-vindo(a), '+first+'!',2.3,first.length+14)}</div>
-      <div class="gchar t" style="--d:3.5s"><small>Hoje você é</small><b>${esc(ch)}</b><span>${esc(d.name)}${d.vinculo?' · '+esc(d.vinculo):''}${d.universe?' · '+esc(d.universe):''}</span></div>
-      <div class="gai t" style="--d:4.5s">${esc(msg)}</div>
-      ${d.curiosidade?`<div class="gfact t" style="--d:5.5s"><b>Você sabia?</b> ${esc(d.curiosidade)}</div>`:''}</div>`;
-      [900,2300,4200,5600].forEach((ms,i)=>T.push(setTimeout(()=>burst(W*(i%2?.3:.7),H*.35,i?90:170),ms)));
-      T.push(setTimeout(sOk,1200));
+      const first=(d.name||'').split(' ')[0],ch=d.character||'Convidado especial',uni=d.universe||'';
+      const msg=d.boasvindas||greet[Math.floor(Math.random()*greet.length)](ch,uni);
+      const full=(d.name!==first||d.vinculo)?`${esc(d.name)}${d.vinculo?' · '+esc(d.vinculo):''}`:'';
+      h=`<div class="g-in">
+        <div class="t" style="--d:1s"><span class="gpill"><i>✓</i>ENTRADA LIBERADA</span></div>
+        <div class="gwel t" style="--d:1.4s">Bem-vindo(a) à Festa da Amizade,</div>
+        <div class="gname">${letters(first,1.8,1.1)}</div>
+        ${full?`<div class="gfull t" style="--d:3s">${full}</div>`:''}
+        <div class="gpode t" style="--d:3.4s">Pode entrar,</div>
+        <div class="gchar">${letters(ch,3.7,1)}</div>
+        ${uni?`<div class="guni t" style="--d:4.8s">direto de ${esc(uni)}</div>`:''}
+        <div class="gai t" style="--d:5.1s"><span id="ty1"></span><span id="ty2" class="rest">${esc(msg)}</span></div>
+        ${d.curiosidade?`<div class="gfact t" style="--d:6.8s"><b>Você sabia?</b> ${esc(d.curiosidade)}</div>`:''}
+        <div class="gend t" style="--d:8.2s">O tapete vermelho é todo seu. Aproveite a noite!</div></div>`;
+      [1000,3000,4800,7000,8800].forEach((ms,i)=>T.push(setTimeout(()=>burst(W*(i%2?.25:.75),H*.35,i?90:170),ms)));
+      T.push(setTimeout(sOk,1000));
+      T.push(setTimeout(()=>tone([[784,0,.2],[1047,.15,.6]]),3500));
+      T.push(setTimeout(sWin,8200));
+      T.push(setTimeout(()=>{let i=0;const a=$('#ty1'),b=$('#ty2');if(!a||!b)return;
+        const iv=setInterval(()=>{i++;a.textContent=msg.slice(0,i);b.textContent=msg.slice(i);if(i>=msg.length)clearInterval(iv)},Math.max(12,Math.min(40,1700/Math.max(msg.length,1))));T.push(iv)},5300));
     }else{
-      h=`<div class="g-in"><svg class="gcheck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M42 42l36 36M78 42L42 78" style="stroke-dasharray:60;stroke-dashoffset:60"/></svg>
-      <div class="t" style="--d:1.9s"><span class="gpill">ACESSO NÃO LIBERADO</span></div>
-      <div class="gh t" style="--d:2s">${esc(d.title||'Este passe não entrou')}</div>
-      <div class="gai t" style="--d:2.3s">${esc(d.message)}</div>
-      <div class="gfact t" style="--d:2.6s">Use o sorteio de prendas para liberar a entrada.</div></div>`;
-      T.push(setTimeout(sBad,1200));
+      h=`<div class="g-in"><div class="t" style="--d:1s"><span class="gpill"><i>×</i>ACESSO NÃO LIBERADO</span></div>
+      <div class="gname t" style="--d:1.4s">${esc(d.title||'Este passe não entrou')}</div>
+      <div class="gai t" style="--d:1.9s">${esc(d.message)}</div>
+      <div class="gfact t" style="--d:2.4s">Use o sorteio de prendas para liberar a entrada.</div></div>`;
+      T.push(setTimeout(sBad,1000));
     }
     g.innerHTML=`<div class="rays"></div><div class="gb a"></div><div class="gb b"></div>${h}<div class="gprog"></div>`;
     g.className='';void g.offsetWidth;g.className='on '+(kind==='ok'?'':'err');
-    if(kind==='err'){const p=g.querySelector('.gcheck path');p.style.animation='dr .6s 1.3s forwards'}
+    let done=false;
+    function finish(){if(done)return;done=true;T.forEach(id=>{clearTimeout(id);clearInterval(id)});g.className='';g.innerHTML='';g.ondblclick=null;view('v-idle');res()}
+    g.ondblclick=()=>{g.classList.add('out');setTimeout(finish,350)}; // toque duplo pula a animação
     T.push(setTimeout(()=>g.classList.add('out'),secs*1000-600));
-    T.push(setTimeout(()=>{g.className='';g.innerHTML='';view('v-idle');res()},secs*1000));
+    T.push(setTimeout(finish,secs*1000));
   });
 }
 
