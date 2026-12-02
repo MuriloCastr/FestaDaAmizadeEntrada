@@ -58,7 +58,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
 .rings::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--gold)}
 
-/* ===== TELA CHEIA DE LIBERAÇÃO (10 s) =====
+/* ===== TELA CHEIA DE LIBERAÇÃO (14 s) =====
    Fundo novo: noite azul-marinho com estrelas, holofotes de estreia,
    leque dourado art déco e moldura dourada. */
 #gate{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;text-align:center;--k:1;
@@ -193,7 +193,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5
 <div class="modal" id="modal"><div class="m">
   <div id="m1">
     <h3>Sorteio de prendas</h3>
-    <p class="hint">Sem QR code, sem problema! Sorteie uma prenda levinha, cumpra e entre na festa.</p>
+    <p class="hint">Sem QR code, sem problema! Sorteie uma prenda, cumpra e entre na festa.</p>
     <input id="wName" placeholder="Nome do convidado" autocomplete="off">
     <input id="wChar" placeholder="Personagem da fantasia (opcional)" autocomplete="off">
     <p id="wErr" class="hint" style="color:var(--bad);min-height:20px;margin:8px 0 0"></p>
@@ -219,54 +219,51 @@ const API_URL='https://script.google.com/macros/s/AKfycbzXHgGbnxN2VF_d2S0-QpM7uZ
 // Mesma chave definida em ADMIN_KEY no Apps Script.
 const ADMIN_KEY='iape2026';
 // Duração da animação de entrada liberada (em segundos).
-// Todas as cenas, atrasos e sons se ajustam sozinhos a este valor (base de 10 s).
-const GATE_SECONDS=10;
+// Todas as cenas, atrasos e sons se ajustam sozinhos a este valor.
+const GATE_SECONDS=14;
 // ========================
 const PRENDAS=[
- 'Faça sua pose de vencedor(a) do Oscar na entrada.',
- 'Dê um discurso de agradecimento de 10 segundos, com muita emoção.',
- 'Imite a voz de um personagem de desenho animado.',
- 'Faça uma pose de super-herói e segure por 5 segundos.',
- 'Cumprimente três pessoas como se fossem celebridades.',
- 'Mímica: represente seu filme favorito até alguém acertar.',
- 'Dê um high-five em três pessoas diferentes.',
- 'Cante o refrão de uma música de filme (pode ser baixinho!).',
- 'Faça uma entrada triunfal no tapete vermelho, com passos de gala.',
- 'Diga uma frase famosa de filme com muito drama.',
- 'Tire uma selfie divertida com a equipe da recepção.',
- 'Elogie sinceramente a fantasia de alguém.',
- 'Dance por 10 segundos como se as câmeras estivessem ligadas.',
- 'Faça sua melhor cara de vilão de cinema.',
- 'Apresente-se como o personagem da sua fantasia.',
- 'Faça um aperto de mão "à moda de Hollywood" com a recepção.',
- 'Faça uma reverência para a plateia e agradeça aos fãs.',
- 'Conte uma piada de cinema (valem as bem ruins!).',
- 'Narre a própria entrada com voz de trailer de filme.',
- 'Dê parabéns a alguém como se tivesse ganhado o Oscar.',
- 'Faça uma cena de susto de filme de terror em 5 segundos.',
- 'Faça uma pose de capa de revista e peça uma foto.',
- 'Anuncie seu nome como se fosse chamado no tapete vermelho.',
- 'Faça o gesto de claquete e grite "Ação!" bem alto.',
- 'Diga uma qualidade de alguém que está na fila.',
- 'Cante "parabéns" para a festa em ritmo de ópera.',
- 'Faça uma careta digna de personagem de comédia.',
- 'Imite o andar de um personagem famoso até a porta.',
- 'Dê um conselho de amizade em uma frase.',
- 'Cantarole 5 segundos de uma música de filme.',
- 'Faça a dancinha de vitória do seu personagem.',
- 'Diga "E o vencedor é..." e aponte para alguém da recepção.',
- 'Faça um brinde imaginário à amizade.',
- 'Diga três qualidades do seu melhor amigo ou amiga.',
- 'Interprete uma despedida emocionante de filme em 5 segundos.',
- 'Dê uma entrevista de 15 segundos para a "imprensa" da recepção.',
- 'Mostre sua melhor pose de herói de ação em câmera lenta.',
- 'Faça com a boca o som de abertura de um filme épico.',
- 'Invente um cumprimento secreto com a recepção.',
- 'Convença a recepção, em 10 segundos, de que você merece o prêmio de melhor fantasia.',
- 'Imite a voz de trailer: "Neste verão..." e complete a frase.',
- 'Dê um autógrafo imaginário para alguém.',
- 'Faça um mini discurso: "Eu agradeço à Academia, aos meus amigos e ao buffet!"',
- 'Escolha um filme e diga o final dele em 5 palavras.'
+ 'Dance por 20 segundos sem música, como se estivesse na final de um programa de talentos.',
+ 'Cante o refrão de uma música de filme em voz alta. Vale pedir para a fila cantar junto!',
+ 'Faça um discurso de 20 segundos agradecendo a cinco pessoas inventadas, chorando de emoção.',
+ 'Declare seu amor eterno a um objeto da recepção, com o máximo de drama possível.',
+ 'Imite três animais diferentes em 15 segundos, sem repetir nenhum.',
+ 'Conte uma piada para a fila inteira e espere a reação (silêncio também vale).',
+ 'Interprete uma discussão de novela dramática com a recepção e termine gritando o nome de alguém.',
+ 'Narre a pessoa mais próxima como em um documentário: "Aqui vemos o convidado em seu habitat natural..."',
+ 'Faça 10 polichinelos contando em voz alta, como no treino de um filme de ação.',
+ 'Ande até a porta em câmera lenta, fazendo a trilha sonora com a boca.',
+ 'Venda um objeto da recepção em 15 segundos, como se fosse o produto do século.',
+ 'Faça a pior careta que conseguir e segure por 10 segundos para a foto oficial da festa.',
+ 'Diga um trava-língua três vezes seguidas sem errar: "O rato roeu a roupa do rei de Roma".',
+ 'Faça cinco poses de capa de revista diferentes em 10 segundos.',
+ 'Cante "Parabéns pra você" para alguém da fila com a voz de um personagem de desenho.',
+ 'Imite o som de três instrumentos musicais diferentes.',
+ 'Diga seu nome completo como na abertura de um filme de ação, com voz grave e gesto épico.',
+ 'Invente um passo de dança em 15 segundos e ensine para a recepção.',
+ 'Narre os próximos passos até a porta como narrador de futebol, com grito de gol no final.',
+ 'Faça uma declaração de amizade bem exagerada para alguém da fila, como num discurso de formatura.',
+ 'Narre um trailer de cinema de 15 segundos sobre a sua chegada à festa.',
+ 'Conte uma história inventada de 20 segundos sobre como o seu personagem veio parar aqui.',
+ 'Faça a mímica de uma profissão: a recepção tem 20 segundos para adivinhar, ou você dança!',
+ 'Fale o seu primeiro nome de trás para a frente, sem errar.',
+ 'Elogie cinco detalhes diferentes da fantasia de alguém, sem repetir.',
+ 'Chore dramaticamente porque acabou o salgadinho da festa (não acabou!).',
+ 'Fique parado como uma estátua por 15 segundos enquanto a recepção tenta fazer você rir.',
+ 'Faça um desfile de passarela até a porta e volte, com pose final.',
+ 'Fale como um robô por 30 segundos.',
+ 'Responda tudo o que a recepção perguntar cantando, por 20 segundos.',
+ 'Peça a alguém da fila para escolher um nome artístico para você e se apresente com ele.',
+ 'Faça uma ligação imaginária convidando uma celebridade para a festa, com a recepção ouvindo.',
+ 'Dê a sua melhor risada de vilão de cinema por 10 segundos sem parar.',
+ 'Convença a recepção, em 15 segundos, de que você é o dono da festa.',
+ 'Dê uma entrevista de 20 segundos: a recepção faz três perguntas e você responde na voz do seu personagem.',
+ 'Cante o refrão da música mais boba que você lembrar, com a cara mais séria do mundo.',
+ 'Faça uma cena de despedida de aeroporto, bem emocionante, com uma cadeira.',
+ 'Fale por 15 segundos sem parar sobre o seu prato favorito, com empolgação de comercial de TV.',
+ 'Faça uma reverência de rei ou rainha para três pessoas diferentes.',
+ 'Faça um brinde dramático à amizade, com lágrima e música de fundo feita por você.',
+ 'Imite o jeito de andar de três personagens famosos até a porta, um de cada vez.'
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -311,10 +308,11 @@ function gate(kind,d){
       const first=(d.name||'').split(' ')[0],ch=d.character||'Convidado especial',uni=d.universe||'';
       const msg=d.boasvindas||greet[Math.floor(Math.random()*greet.length)](ch,uni);
       const full=(d.name!==first||d.vinculo)?`${esc(d.name)}${d.vinculo?' · '+esc(d.vinculo):''}`:'';
-      // Linha do tempo (base 10 s):
+      // Linha do tempo: os números abaixo estão na escala de 10 s e são multiplicados
+      // por GATE_SECONDS/10 (com 14 s, tudo fica 1,4x mais longo):
       //  0,5–2,9  cena 1  Bem-vindo(a) à FESTA DA AMIZADE · THE GOLDEN NIGHT
       //  2,9–4,9  cena 2  Que bom ter você aqui, NOME (+ nome completo e vínculo)
-      //  4,9–10   cena 3  Pode entrar, PERSONAGEM · direto de UNIVERSO · fala da IA · Você sabia?
+      //  4,9–fim  cena 3  Pode entrar, PERSONAGEM · direto de UNIVERSO · fala da IA · Você sabia?
       h=`<div class="g-in">
         <div class="gtop t" style="--d:.5"><span class="gpill"><i>✓</i>ENTRADA LIBERADA</span></div>
         <div class="stg">
